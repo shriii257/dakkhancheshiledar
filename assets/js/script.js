@@ -9,10 +9,6 @@
 ------------------------------------------------------------ */
 const TREK_REGISTRATION_URL = "YOUR_GOOGLE_FORM_URL_HERE";
 
-/* Donor details are emailed to this address (via FormSubmit.co, free, no backend).
-   FIRST TIME ONLY: submit the form once yourself and click the activation
-   link FormSubmit emails to this address. */
-const DONOR_EMAIL = "dakkhancheshiledar@gmail.com";
 document.addEventListener("DOMContentLoaded", () => {
   let currentLang = "mr";
 
@@ -225,113 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { threshold: 0.15 });
   revealTargets.forEach(el => observer.observe(el));
-
-  /* ---------------- Donation: collect donor details, then show QR ---------------- */
-  (function(){
-    const form = document.getElementById("donorForm");
-    if (!form) return;
-    const qrBox = document.getElementById("donateQr");
-    const errEl = document.getElementById("donorError");
-    const submitBtn = document.getElementById("donorSubmit");
-    const fName = document.getElementById("dName");
-    const fPhone = document.getElementById("dPhone");
-    const fEmail = document.getElementById("dEmail");
-    const fAmount = document.getElementById("dAmount");
-    const notice = document.getElementById("saveNotice");
-    // Warm the QR image in the browser cache so it shows instantly
-    new Image().src = "assets/images/donate-qr.jpeg";
-
-    const msg = (mr, en) => currentLang === "en" ? en : mr;
-    function fail(input, text){
-      [fName, fPhone, fEmail].forEach(i => i.classList.remove("is-invalid"));
-      if (input) input.classList.add("is-invalid");
-      errEl.textContent = text;
-      errEl.hidden = false;
-      if (input) input.focus();
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errEl.hidden = true;
-      const name = fName.value.trim();
-      const phone = fPhone.value.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, "");
-      const email = fEmail.value.trim();
-      const amount = fAmount.value.trim();
-
-      if (name.length < 2) return fail(fName, msg("कृपया आपले पूर्ण नाव लिहा.", "Please enter your full name."));
-      if (!/^[6-9]\d{9}$/.test(phone)) return fail(fPhone, msg("कृपया योग्य १० अंकी मोबाईल क्रमांक लिहा.", "Please enter a valid 10-digit mobile number."));
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(fEmail, msg("कृपया योग्य ईमेल लिहा.", "Please enter a valid email address."));
-      [fName, fPhone, fEmail].forEach(i => i.classList.remove("is-invalid"));
-
-      // Show the QR + UPI button immediately — saving happens in the background
-      const payload = {
-        _subject: "New donor — " + name,
-        _captcha: "false",
-        _template: "table",
-        Name: name,
-        Phone: phone,
-        Email: email,
-        Amount: amount || "not specified",
-        Time: new Date().toLocaleString("en-IN")
-      };
-      form.hidden = true;
-      qrBox.hidden = false;
-      qrBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      saveDonor(payload);
-    });
-
-    /* ---- background save with timeout + retry queue (donor details are never dropped) ---- */
-    const QUEUE_KEY = "dsp_pending_donors";
-    const readQueue = () => { try { return JSON.parse(localStorage.getItem(QUEUE_KEY)) || []; } catch (e) { return []; } };
-    const writeQueue = (q) => { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {} };
-    async function postDonor(payload){
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 20000);
-      try {
-        const r = await fetch("https://formsubmit.co/ajax/" + DONOR_EMAIL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload),
-          keepalive: true,
-          signal: ctrl.signal
-        });
-        return r.ok;
-      } catch (err) { return false; }
-      finally { clearTimeout(timer); }
-    }
-    async function saveDonor(payload){
-      notice.hidden = true;
-      if (await postDonor(payload)) return;
-      const q = readQueue(); q.push(payload); writeQueue(q);
-      notice.textContent = msg(
-        "तुमची माहिती सध्या सेव्ह होऊ शकली नाही; ती पुन्हा पाठवली जाईल. तुम्ही देणगी देऊ शकता.",
-        "We couldn't save your details just now; we'll retry automatically. You can still donate."
-      );
-      notice.hidden = false;
-    }
-    async function flushQueue(){
-      const q = readQueue(); if (!q.length) return;
-      const left = [];
-      for (const p of q) { if (!(await postDonor(p))) left.push(p); }
-      writeQueue(left);
-    }
-    window.addEventListener("online", flushQueue);
-    flushQueue();
-
-    document.getElementById("donateBack").addEventListener("click", () => {
-      qrBox.hidden = true;
-      form.hidden = false;
-    });
-
-    const copyBtn = document.getElementById("copyUpi");
-    copyBtn.addEventListener("click", async () => {
-      const id = document.getElementById("upiId").textContent;
-      try { await navigator.clipboard.writeText(id); } catch (err) {}
-      const old = copyBtn.textContent;
-      copyBtn.textContent = "✓";
-      setTimeout(() => { copyBtn.textContent = old; }, 1400);
-    });
-  })();
 
   /* ---------------- Visitor counter (tiny, bottom of page) ----------------
      Free hosted counter (counterapi.dev). Counts once per browser session.

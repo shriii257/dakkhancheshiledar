@@ -6,8 +6,6 @@
 <title>दख्खनचे शिलेदार प्रतिष्ठान | Dakkhanche Shiledar Pratishthaan</title>
 <meta name="description" content="दख्खनचे शिलेदार प्रतिष्ठान — महाराष्ट्राच्या दुर्ग-किल्ल्यांचा इतिहास, संवर्धन आणि दुर्गभ्रमंतीसाठी काम करणारी नवी सुरुवात.">
 <link rel="icon" href="assets/images/logo.jpg">
-<link rel="preload" as="image" href="assets/images/donate-qr.jpeg" fetchpriority="low">
-<link rel="preconnect" href="https://formsubmit.co">
 <link rel="preconnect" href="https://formspree.io">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +29,7 @@
       <a href="#top" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</a>
       <a href="#who-we-are" data-mr="आमच्याबद्दल" data-en="About">आमच्याबद्दल</a>
       <a href="#gallery" data-mr="गॅलरी" data-en="Gallery">गॅलरी</a>
+      <a href="#rules" data-mr="नियम व शिस्तपालन" data-en="Rules &amp; Discipline">नियम व शिस्तपालन</a>
       <a href="#donate" data-mr="देणगी" data-en="Donate">देणगी</a>
       <a href="#contact" data-mr="संपर्क" data-en="Contact">संपर्क</a>
       <button class="lang-switch" id="langSwitch" aria-label="Switch language">
@@ -153,6 +152,23 @@
   </div>
 </section>
 
+<!-- ================= RULES ================= -->
+<section class="section rules" id="rules">
+  <div class="section__inner">
+    <p class="eyebrow" data-mr="दुर्ग संवर्धन मोहीम" data-en="Fort Conservation Drive">दुर्ग संवर्धन मोहीम</p>
+    <h2 data-mr="नियम व शिस्तपालन" data-en="Rules &amp; Discipline">नियम व शिस्तपालन</h2>
+    <p class="lead" data-mr="मोहिमेत किंवा प्रतिष्ठानमध्ये सहभागी होणाऱ्या प्रत्येक सदस्याने या नियमांचे पालन करणे अनिवार्य आहे." data-en="Every member joining a drive or the Pratishthaan must follow these rules. The document is in Marathi.">मोहिमेत किंवा प्रतिष्ठानमध्ये सहभागी होणाऱ्या प्रत्येक सदस्याने या नियमांचे पालन करणे अनिवार्य आहे.</p>
+    <div class="rules__ctas">
+      <a class="btn btn--primary" href="assets/docs/niyam-va-shistapalan.pdf" target="_blank" rel="noopener" data-mr="PDF पहा" data-en="View PDF">PDF पहा</a>
+      <a class="btn btn--ghost" href="assets/docs/niyam-va-shistapalan.pdf" download data-mr="PDF डाउनलोड करा" data-en="Download PDF">PDF डाउनलोड करा</a>
+    </div>
+    <div class="rules__pages">
+      <a href="assets/docs/niyam-va-shistapalan.pdf" target="_blank" rel="noopener"><img src="assets/docs/niyam-page-1.jpg" alt="नियम व शिस्तपालन — पृष्ठ 1" loading="lazy" width="910" height="1286"></a>
+      <a href="assets/docs/niyam-va-shistapalan.pdf" target="_blank" rel="noopener"><img src="assets/docs/niyam-page-2.jpg" alt="नियम व शिस्तपालन — पृष्ठ 2" loading="lazy" width="910" height="1286"></a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= GALLERY ================= -->
 <section class="section gallery" id="gallery">
   <div class="section__inner">
@@ -186,44 +202,12 @@
       <p class="eyebrow" data-mr="देणगी" data-en="Donate">देणगी</p>
       <h2 data-mr="दुर्ग जपण्यासाठी हातभार लावा" data-en="Support the cause of preserving forts">दुर्ग जपण्यासाठी हातभार लावा</h2>
       <p class="lead" data-mr="तुमची देणगी दुर्गांच्या स्वच्छता मोहिमा, संवर्धन उपक्रम आणि इतिहास-जागृतीच्या कामासाठी वापरली जाईल." data-en="Your donation supports fort clean-up missions, conservation work and history awareness drives.">तुमची देणगी दुर्गांच्या स्वच्छता मोहिमा, संवर्धन उपक्रम आणि इतिहास-जागृतीच्या कामासाठी वापरली जाईल.</p>
-      <p class="donate__note" data-mr="देणगीची पावती मिळवण्यासाठी कृपया आधी आपली माहिती भरा. त्यानंतर QR स्कॅनर दिसेल." data-en="To receive your donation receipt, please fill in your details first. The QR scanner will appear after that.">देणगीची पावती मिळवण्यासाठी कृपया आधी आपली माहिती भरा. त्यानंतर QR स्कॅनर दिसेल.</p>
     </div>
 
     <div class="donate__box">
-      <!-- Step 1: donor details -->
-      <form class="donate__form" id="donorForm" novalidate>
-        <h3 data-mr="देणगीदाराची माहिती" data-en="Donor details">देणगीदाराची माहिती</h3>
-        <label class="field">
-          <span data-mr="पूर्ण नाव *" data-en="Full name *">पूर्ण नाव *</span>
-          <input type="text" name="name" id="dName" autocomplete="name" required>
-        </label>
-        <label class="field">
-          <span data-mr="मोबाईल क्रमांक *" data-en="Mobile number *">मोबाईल क्रमांक *</span>
-          <input type="tel" name="phone" id="dPhone" inputmode="numeric" autocomplete="tel" maxlength="14" required>
-        </label>
-        <label class="field">
-          <span data-mr="ईमेल (Gmail) *" data-en="Email (Gmail) *">ईमेल (Gmail) *</span>
-          <input type="email" name="email" id="dEmail" autocomplete="email" required>
-        </label>
-        <label class="field">
-          <span data-mr="देणगीची रक्कम (₹) — ऐच्छिक" data-en="Donation amount (₹) — optional">देणगीची रक्कम (₹) — ऐच्छिक</span>
-          <input type="number" name="amount" id="dAmount" min="1" inputmode="numeric">
-        </label>
-        <p class="field__hint" data-mr="ही माहिती फक्त देणगीची पावती पाठवण्यासाठी वापरली जाईल." data-en="This information is used only to send you the donation receipt.">ही माहिती फक्त देणगीची पावती पाठवण्यासाठी वापरली जाईल.</p>
-        <p class="field__error" id="donorError" role="alert" hidden></p>
-        <button type="submit" class="btn btn--primary" id="donorSubmit" data-mr="पुढे जा — QR पहा" data-en="Continue — show QR">पुढे जा — QR पहा</button>
-      </form>
-
-      <!-- Step 2: QR scanner (shown after details are submitted) -->
-      <div class="donate__qr" id="donateQr" hidden>
-        <h3 data-mr="धन्यवाद! QR स्कॅन करून देणगी द्या" data-en="Thank you! Scan the QR to donate">धन्यवाद! QR स्कॅन करून देणगी द्या</h3>
-        <img src="assets/images/donate-qr.jpeg" alt="UPI QR Code" class="donate__qrimg">
-        <p class="donate__upi">UPI ID: <strong id="upiId">7058503216@pthdfc</strong>
-          <button type="button" class="donate__copy" id="copyUpi" data-mr="कॉपी" data-en="Copy">कॉपी</button>
-        </p>
-        <p class="donate__note" data-mr="देणगीची पावती तुमच्या ईमेलवर पाठवली जाईल." data-en="Your donation receipt will be sent to your email.">देणगीची पावती तुमच्या ईमेलवर पाठवली जाईल.</p>
-        <p class="field__error" id="saveNotice" role="status" hidden></p>
-        <button type="button" class="btn btn--ghost btn--small" id="donateBack" data-mr="माहिती बदला" data-en="Edit details">माहिती बदला</button>
+      <div class="donate__action">
+        <a class="btn btn--primary" href="https://rzp.io/rzp/73Dz9Yd" target="_blank" rel="noopener noreferrer" data-mr="देणगी द्या" data-en="Donate Now">देणगी द्या</a>
+        <p class="donate__tip" data-mr="💡 देणगीची पावती तुम्ही दिलेल्या ईमेलवर पाठवली जाईल." data-en="💡 Your donation receipt will be sent to the email you provide.">💡 देणगीची पावती तुम्ही दिलेल्या ईमेलवर पाठवली जाईल.</p>
       </div>
     </div>
   </div>
@@ -295,7 +279,7 @@
       <a href="https://www.instagram.com/dakkhancheshiledar" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
       </a>
-      <a href="https://chat.whatsapp.com/BEhtarUilmjDuZxyrKnLh6?s=cl&amp;p=a&amp;mlu=4&amp;ilr=4" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <a href="https://chat.whatsapp.com/HbJ5IVXBkDfDLc7yvyxx2Y?s=sw&p=a&iam=2" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.7l4.5-1.2A8.7 8.7 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.3c-.3.6-.5 1.4.2 2.6 1 1.7 2.3 2.8 3.8 3.4 1 .4 1.7.1 2.1-.6l.2-.6-1.6-.9-.6.6c-.8-.3-1.9-1.3-2.3-2.2l.5-.6-.6-1.7Z" fill="currentColor"/></svg>
       </a>
       <a href="https://www.youtube.com/@dakkhancheshiledar" target="_blank" rel="noopener" aria-label="YouTube">
